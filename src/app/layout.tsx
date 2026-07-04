@@ -11,6 +11,7 @@ import { AppShell } from '@/components/layout/app-shell';
 import { AndroidNavigation } from '@/components/layout/android-navigation';
 import { WelcomeFlow } from '@/features/welcome/welcome-flow';
 import { NativeTextSelectionGuard } from '@/components/providers/native-text-selection-guard';
+import { KeyboardInsetManager } from '@/components/providers/keyboard-inset-manager';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 const allura = Allura({ weight: '400', subsets: ['latin'], variable: '--font-allura' });
@@ -49,8 +50,19 @@ export default function RootLayout({
           }
         };
 
+        let isEdgeMode = true;
+        if (Capacitor.getPlatform() === 'android') {
+          const match = navigator.userAgent.match(/Android\s+([0-9]+)/);
+          if (match) {
+            const ver = parseInt(match[1], 10);
+            if (ver <= 14) {
+              isEdgeMode = false;
+            }
+          }
+        }
+
         try {
-          await StatusBar.setOverlaysWebView({ overlay: true });
+          await StatusBar.setOverlaysWebView({ overlay: isEdgeMode });
           await reapplyBars();
         } catch (e) {
           console.warn('StatusBar configuration failed', e);
@@ -73,6 +85,8 @@ export default function RootLayout({
         } catch (e) {
           console.warn('Keyboard configuration failed', e);
         }
+
+
       }
     };
 
@@ -118,6 +132,7 @@ export default function RootLayout({
         )}
       >
         <ThemeProvider>
+          <KeyboardInsetManager />
           <NativeTextSelectionGuard />
           <AppProvider>
               <AndroidNavigation />

@@ -21,7 +21,8 @@ import {
   Loader2,
   Play,
   ChevronRight,
-  ChevronDown
+  ChevronDown,
+  Bell
 } from 'lucide-react';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
@@ -1076,11 +1077,11 @@ function AccountPageContent() {
               <Card className="border bg-card/60 backdrop-blur-md shadow-sm rounded-3xl overflow-hidden">
                 <CardHeader className="pb-4 select-none">
                   <div className="flex items-center gap-3">
-                    <Database className="w-5 h-5 text-primary" />
-                    <CardTitle className="text-lg font-bold">Automation & Protection</CardTitle>
+                    <Bell className="w-5 h-5 text-primary" />
+                    <CardTitle className="text-lg font-bold">Reminders</CardTitle>
                   </div>
                   <CardDescription className="text-xs text-muted-foreground mt-0.5 font-medium">
-                    Configure background reminders for expense logging.
+                    Configure helpful expense logging alerts.
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="p-4 pt-2 space-y-3">

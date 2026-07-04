@@ -4,10 +4,6 @@ Flow is a modern, local-first Android expense tracking app by APEX Studio.
 
 Flow helps users track everyday expenses, organize budgets, keep finance-related notes, and review spending patterns without requiring an account, external server, or cloud database.
 
-## Status
-
-Flow 1.0.0 is the first public release of Flow. The project is actively maintained, and future updates will focus on bug fixes, stability improvements, documentation updates, and carefully tested feature refinements.
-
 ## Highlights
 
 * **Expense Tracking**: Track everyday expenses with categories, payment methods, dates, and descriptions.
@@ -37,11 +33,11 @@ Flow does not provide banking integration, investment tracking, tax filing, remo
 
 ## Download
 
-The signed Android APK for Flow 1.0.0 is available from the GitHub Releases page.
+The signed Android APK for Flow is available from the GitHub Releases page.
 
-Download `Flow-v1.0.0.apk` from the release assets and install it on an Android device to start using Flow.
+Download the latest version APK from the release assets and install it on an Android device to start using Flow.
 
-A SHA-256 checksum file, `Flow-v1.0.0.sha256`, is also provided for users who want to verify the APK before installation.
+A SHA-256 checksum file is also provided for users who want to verify the APK before installation.
 
 ## Tech Stack
 

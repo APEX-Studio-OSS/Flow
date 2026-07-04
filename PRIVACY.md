@@ -36,7 +36,7 @@ Permissions are requested only when needed for the related feature.
 
 ## Analytics, Tracking, and Remote Services
 
-Flow does not include built-in analytics, advertising tracking, hosted account login, cloud database sync, or remote telemetry in the public 1.0.0 release.
+Flow does not include built-in analytics, advertising tracking, hosted account login, cloud database sync, or remote telemetry in the current public release.
 
 ## Data Deletion
 

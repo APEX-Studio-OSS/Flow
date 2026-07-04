@@ -1,6 +1,7 @@
 package com.flow.apex;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -20,6 +21,13 @@ public class MainActivity extends BridgeActivity {
         // Handle launch action if opened via notification/tile
         handleIntent(getIntent());
 
+        // Draw edge-to-edge (overlay status bar and navigation bar) only on Android 15+ (API >= 35)
+        if (Build.VERSION.SDK_INT >= 35) {
+            androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        } else {
+            androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), true);
+        }
+
         // Disable status bar and navigation bar contrast enforcement to prevent gray overlays
         Window window = getWindow();
         window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS | android.view.WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION);
@@ -30,9 +38,11 @@ public class MainActivity extends BridgeActivity {
             window.setStatusBarContrastEnforced(false);
         }
 
-        // Force dark-mode system bars matching app background if device is in night mode at startup
+        // Force solid navigation bar background matching light/dark theme at startup
         int nightModeFlags = getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
-        // (Note: original code for handling night mode was omitted in backup)
+        boolean isNight = nightModeFlags == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        int initialNavColor = isNight ? Color.parseColor("#121212") : Color.parseColor("#FAFAFA");
+        window.setNavigationBarColor(initialNavColor);
     }
 
     @Override

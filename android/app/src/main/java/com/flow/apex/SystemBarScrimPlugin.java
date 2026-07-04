@@ -19,6 +19,7 @@ import androidx.core.view.OnApplyWindowInsetsListener;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -71,12 +72,28 @@ public class SystemBarScrimPlugin extends Plugin {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
                 navigationBarScrimView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
             }
+            navigationBarScrimView.setTag("navigation_bar_scrim");
 
             // Bind layout insets listener
             Window window = activity.getWindow();
             ViewGroup decorView = (ViewGroup) window.getDecorView();
+
+            if (Build.VERSION.SDK_INT == 29) {
+                int nightModeFlags = activity.getResources().getConfiguration().uiMode & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+                boolean isNight = nightModeFlags == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+                int initialNavColor = isNight ? Color.parseColor("#121212") : Color.parseColor("#FAFAFA");
+                navigationBarScrimView.setBackgroundColor(initialNavColor);
+                if (navigationBarScrimView.getParent() == null) {
+                    decorView.addView(navigationBarScrimView);
+                }
+            }
+
             ViewCompat.setOnApplyWindowInsetsListener(decorView, (v, insets) -> {
                 updateScrimBounds(insets);
+                
+                // Track insets and notify JS
+                notifyInsetsChanged(insets);
+
                 return insets;
             });
         });
@@ -136,6 +153,75 @@ public class SystemBarScrimPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void getInsets(PluginCall call) {
+        getBridge().getActivity().runOnUiThread(() -> {
+            try {
+                Window window = getBridge().getActivity().getWindow();
+                ViewGroup decorView = (ViewGroup) window.getDecorView();
+                WindowInsetsCompat insets = ViewCompat.getRootWindowInsets(decorView);
+                if (insets != null) {
+                    float density = getContext().getResources().getDisplayMetrics().density;
+                    Insets statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+                    Insets navigationBarInsets = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
+                    boolean isKeyboardVisible = insets.isVisible(WindowInsetsCompat.Type.ime());
+                    int keyboardHeightPx = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+                    
+                    JSObject data = new JSObject();
+                    data.put("statusBarHeight", statusBarInsets.top / density);
+                    data.put("navigationBarHeight", navigationBarInsets.bottom / density);
+                    data.put("navigationBarInsetLeft", navigationBarInsets.left / density);
+                    data.put("navigationBarInsetRight", navigationBarInsets.right / density);
+                    data.put("navigationBarInsetBottom", navigationBarInsets.bottom / density);
+                    data.put("keyboardHeight", isKeyboardVisible ? (keyboardHeightPx / density) : 0f);
+                    data.put("keyboardVisible", isKeyboardVisible);
+                    call.resolve(data);
+                } else {
+                    JSObject data = new JSObject();
+                    data.put("statusBarHeight", 24f);
+                    data.put("navigationBarHeight", 48f);
+                    data.put("navigationBarInsetLeft", 0f);
+                    data.put("navigationBarInsetRight", 0f);
+                    data.put("navigationBarInsetBottom", 48f);
+                    data.put("keyboardHeight", 0f);
+                    data.put("keyboardVisible", false);
+                    call.resolve(data);
+                }
+            } catch (Exception e) {
+                call.reject("Failed to get insets: " + e.getMessage());
+            }
+        });
+    }
+
+    private void notifyInsetsChanged(WindowInsetsCompat insets) {
+        if (insets == null) return;
+        
+        float density = getContext().getResources().getDisplayMetrics().density;
+        
+        Insets statusBarInsets = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+        Insets navigationBarInsets = insets.getInsets(WindowInsetsCompat.Type.navigationBars());
+        boolean isKeyboardVisible = insets.isVisible(WindowInsetsCompat.Type.ime());
+        int keyboardHeightPx = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom;
+        
+        float statusBarHeight = statusBarInsets.top / density;
+        float navigationBarHeight = navigationBarInsets.bottom / density;
+        float navigationBarInsetLeft = navigationBarInsets.left / density;
+        float navigationBarInsetRight = navigationBarInsets.right / density;
+        float navigationBarInsetBottom = navigationBarInsets.bottom / density;
+        float keyboardHeight = isKeyboardVisible ? (keyboardHeightPx / density) : 0f;
+        
+        JSObject data = new JSObject();
+        data.put("statusBarHeight", statusBarHeight);
+        data.put("navigationBarHeight", navigationBarHeight);
+        data.put("navigationBarInsetLeft", navigationBarInsetLeft);
+        data.put("navigationBarInsetRight", navigationBarInsetRight);
+        data.put("navigationBarInsetBottom", navigationBarInsetBottom);
+        data.put("keyboardHeight", keyboardHeight);
+        data.put("keyboardVisible", isKeyboardVisible);
+        
+        notifyListeners("insetsChanged", data);
+    }
+
+    @PluginMethod
     public void show(PluginCall call) {
         getBridge().getActivity().runOnUiThread(() -> {
             try {
@@ -168,9 +254,13 @@ public class SystemBarScrimPlugin extends Plugin {
                     navStart = currentNavigationBarColor;
                 }
 
-                // 4. Configure Activity edge-to-edge
+                // 4. Configure Activity edge-to-edge only on Android 15+ (API >= 35)
                 if (!isEdgeToEdgeSet) {
-                    WindowCompat.setDecorFitsSystemWindows(window, false);
+                    if (Build.VERSION.SDK_INT >= 35) {
+                        WindowCompat.setDecorFitsSystemWindows(window, false);
+                    } else {
+                        WindowCompat.setDecorFitsSystemWindows(window, true);
+                    }
                     isEdgeToEdgeSet = true;
                 }
 
@@ -378,40 +468,10 @@ public class SystemBarScrimPlugin extends Plugin {
     }
 
     private void setSystemBarIconsDark(Window window, boolean statusBarDark, boolean navBarDark) {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            android.view.WindowInsetsController controller = window.getInsetsController();
-            if (controller != null) {
-                int statusFlag = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS;
-                int navFlag = android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-
-                controller.setSystemBarsAppearance(
-                    statusBarDark ? statusFlag : 0,
-                    statusFlag
-                );
-                controller.setSystemBarsAppearance(
-                    navBarDark ? navFlag : 0,
-                    navFlag
-                );
-            }
-        } else {
-            View decorView = window.getDecorView();
-            int flags = decorView.getSystemUiVisibility();
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                if (statusBarDark) {
-                    flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                } else {
-                    flags &= ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR;
-                }
-            }
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                if (navBarDark) {
-                    flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                } else {
-                    flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                }
-            }
-            decorView.setSystemUiVisibility(flags);
+        WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
+        if (controller != null) {
+            controller.setAppearanceLightStatusBars(statusBarDark);
+            controller.setAppearanceLightNavigationBars(navBarDark);
         }
     }
 
@@ -419,8 +479,10 @@ public class SystemBarScrimPlugin extends Plugin {
         if (statusBarScrimView != null && statusBarScrimView.getParent() != null) {
             ((ViewGroup) statusBarScrimView.getParent()).removeView(statusBarScrimView);
         }
-        if (navigationBarScrimView != null && navigationBarScrimView.getParent() != null) {
-            ((ViewGroup) navigationBarScrimView.getParent()).removeView(navigationBarScrimView);
+        if (Build.VERSION.SDK_INT != 29) {
+            if (navigationBarScrimView != null && navigationBarScrimView.getParent() != null) {
+                ((ViewGroup) navigationBarScrimView.getParent()).removeView(navigationBarScrimView);
+            }
         }
     }
 }

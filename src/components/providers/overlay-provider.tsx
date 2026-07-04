@@ -8,7 +8,7 @@ import { useTheme } from './theme-provider';
 import { applyNativeSystemBars } from '@/services/native-system-bars';
 import { Capacitor, registerPlugin } from '@capacitor/core';
 
-const SystemBarScrim = registerPlugin<any>('SystemBarScrim');
+export const SystemBarScrim = registerPlugin<any>('SystemBarScrim');
 
 export type OverlayInstance = {
   overlayId: string;
@@ -207,6 +207,123 @@ export function OverlayProvider({ children }: { children: React.ReactNode }) {
     };
   }, [totalInstancesCount, resolvedTheme, colorThemeName]);
 
+  const lastScrollTopRef = React.useRef(0);
+
+  // 1. Programmatic JS Scroll Locking and position memory
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+
+    const scrollContainer = document.querySelector('.app-main-scroll');
+
+    if (hasActiveOverlay) {
+      if (scrollContainer) {
+        lastScrollTopRef.current = scrollContainer.scrollTop;
+      }
+      document.body.classList.add('overlay-active');
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      if (scrollContainer) {
+        (scrollContainer as HTMLElement).style.overflow = 'hidden';
+      }
+    } else {
+      document.body.classList.remove('overlay-active');
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+      if (scrollContainer) {
+        (scrollContainer as HTMLElement).style.overflow = '';
+        scrollContainer.scrollTop = lastScrollTopRef.current;
+      }
+    }
+  }, [hasActiveOverlay]);
+
+  // 2. Non-passive touchmove capture event listener for older Android/WebView compatibility
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (!hasActiveOverlay) return;
+
+    const touchStartYRef = { current: 0 };
+    const touchStartXRef = { current: 0 };
+
+    const handleTouchStart = (e: TouchEvent) => {
+      const touch = e.touches[0];
+      if (touch) {
+        touchStartYRef.current = touch.clientY;
+        touchStartXRef.current = touch.clientX;
+      }
+    };
+
+    const handleTouchMove = (e: TouchEvent) => {
+      const target = e.target as HTMLElement;
+      if (!target) return;
+
+      // Allow touchmove on inputs/textareas/select elements to preserve normal typing/cursor actions
+      if (target.closest('input, textarea, select, [contenteditable="true"]')) {
+        return;
+      }
+
+      // Allow horizontal scrolling inside custom horizontal scroll islands
+      const horizontalIsland = target.closest('[data-allow-modal-horizontal-scroll="true"]');
+      if (horizontalIsland) {
+        const touch = e.touches[0];
+        if (touch) {
+          const currentX = touch.clientX;
+          const currentY = touch.clientY;
+          const deltaX = currentX - touchStartXRef.current;
+          const deltaY = currentY - touchStartYRef.current;
+
+          // If the gesture is primarily horizontal, bypass the block entirely!
+          if (Math.abs(deltaX) > Math.abs(deltaY)) {
+            return;
+          }
+        }
+      }
+
+      // Check if gesture is inside active scrollable sheet
+      const scrollable = target.closest('.scrollable-area, [data-radix-scroll-area-viewport]');
+      
+      if (scrollable) {
+        const sc = scrollable as HTMLElement;
+        const scrollTop = sc.scrollTop;
+        const scrollHeight = sc.scrollHeight;
+        const clientHeight = sc.clientHeight;
+
+        if (scrollHeight > clientHeight) {
+          const touch = e.touches[0];
+          if (touch) {
+            const currentY = touch.clientY;
+            const deltaY = currentY - touchStartYRef.current;
+
+            // deltaY > 0: pulling down (scrolling up)
+            // deltaY < 0: pulling up (scrolling down)
+            if (scrollTop <= 0 && deltaY > 0) {
+              if (e.cancelable) e.preventDefault();
+              return;
+            }
+            if (scrollTop + clientHeight >= scrollHeight - 0.5 && deltaY < 0) {
+              if (e.cancelable) e.preventDefault();
+              return;
+            }
+          }
+          return; // Allow scroll within sheet boundaries
+        }
+      }
+
+      // Block touchmove completely if outside active scroll bounds or chaining
+      if (e.cancelable) {
+        e.preventDefault();
+      }
+      e.stopPropagation();
+    };
+
+    window.addEventListener('touchstart', handleTouchStart, { passive: true, capture: true });
+    window.addEventListener('touchmove', handleTouchMove, { passive: false, capture: true });
+
+    return () => {
+      window.removeEventListener('touchstart', handleTouchStart, { capture: true });
+      window.removeEventListener('touchmove', handleTouchMove, { capture: true });
+    };
+  }, [hasActiveOverlay]);
+
   const contextValue = useMemo(() => ({
     activeOverlayIds,
     registerOverlay,
@@ -239,7 +356,11 @@ export function OverlayProvider({ children }: { children: React.ReactNode }) {
               exit={{ opacity: 0 }}
               transition={transition}
               className="fixed inset-0 z-[49] w-[100dvw] h-[100dvh] pointer-events-auto bg-[var(--flow-modal-scrim)]"
-              style={{ mixBlendMode: 'normal' }}
+              style={{ 
+                mixBlendMode: 'normal',
+                touchAction: 'none',
+                overscrollBehavior: 'none'
+              }}
             />
           )}
         </AnimatePresence>,

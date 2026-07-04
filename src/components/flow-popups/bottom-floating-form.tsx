@@ -75,7 +75,7 @@ export function BottomFloatingForm({
       )}
 
       <div className="flex flex-col min-h-0 flex-1 overflow-hidden">
-        <div className="scrollable-area overflow-y-auto flex-1 space-y-3 px-1.5 min-h-0 py-1">
+        <div className="scrollable-area overflow-y-auto overflow-x-hidden flex-1 space-y-3 px-1.5 min-h-0 py-1 max-w-full box-border touch-pan-y">
           {children}
         </div>
 

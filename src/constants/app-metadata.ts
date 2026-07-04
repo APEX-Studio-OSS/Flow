@@ -1,6 +1,6 @@
 export const APP_METADATA = {
   name: 'Flow',
-  version: '1.0.0',
+  version: '1.1.0',
   description: 'Private, local-first personal finance manager.',
   developer: 'Subhodeep Rajak',
   studio: 'APEX Studio',

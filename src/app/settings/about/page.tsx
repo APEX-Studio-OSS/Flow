@@ -448,7 +448,7 @@ export default function AboutPage() {
           aria-label="Copyright and license information"
           className="text-center pt-8 select-none text-[10px] text-muted-foreground font-medium space-y-1"
           style={{
-            paddingBottom: 'calc(env(safe-area-inset-bottom) + 24px)'
+            paddingBottom: 'calc(var(--safe-area-bottom) + 24px)'
           }}
         >
           <p className="leading-normal">Copyright © 2026 APEX Studio.</p>

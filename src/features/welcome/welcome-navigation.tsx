@@ -130,10 +130,16 @@ export function WelcomeNavigation({
       };
 
   return createPortal(
-    <div className={cn(
-      "fixed bottom-0 inset-x-0 z-40 pt-6 pb-[calc(1.5rem+var(--safe-area-bottom))] px-4 pointer-events-none transition-all duration-300",
-      isWelcome ? "bg-transparent" : "bg-background border-t border-border/40"
-    )}>
+    <div 
+      style={{
+        bottom: 'var(--keyboard-height, 0px)',
+        transition: 'bottom 0.18s cubic-bezier(0.32, 0.94, 0.6, 1)'
+      }}
+      className={cn(
+        "fixed inset-x-0 z-40 pt-6 pb-[calc(1.5rem+var(--safe-area-bottom))] px-4 pointer-events-none",
+        isWelcome ? "bg-transparent" : "bg-background border-t border-border/40"
+      )}
+    >
       <div className="w-full max-w-[430px] mx-auto pointer-events-auto">
         <LayoutGroup id="onboarding-footer">
           <motion.div

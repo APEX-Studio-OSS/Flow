@@ -223,7 +223,12 @@ export default function WelcomePage() {
   }
 
   return (
-    <div className="w-full max-w-[430px] mx-auto min-h-screen flex flex-col justify-between px-5 pt-[calc(1.5rem+var(--safe-area-top))] pb-[calc(1.5rem+var(--safe-area-bottom))] overflow-hidden relative">
+    <div 
+      style={{
+        paddingBottom: 'calc(5.5rem + var(--safe-area-bottom) + var(--keyboard-height))',
+        transition: 'padding-bottom 0.18s cubic-bezier(0.32, 0.94, 0.6, 1)'
+      }}
+      className="w-full max-w-[430px] mx-auto min-h-screen flex flex-col justify-between px-5 pt-[calc(1.5rem+var(--safe-area-top))] overflow-y-auto no-scrollbar relative">
 
       {/* 1. Step Viewport Stage */}
       <div className="relative z-10 flex-1 w-full flex flex-col justify-center overflow-hidden">

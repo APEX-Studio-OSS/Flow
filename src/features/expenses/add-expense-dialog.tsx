@@ -113,6 +113,19 @@ export function AddExpenseDialog({
     }
   }, [expenseMonthKey, currentCategory, allocatedCategories, form, open]);
 
+  // Reset form to defaults on open
+  useEffect(() => {
+    if (open) {
+      form.reset({
+        description: '',
+        amount: undefined,
+        category: '',
+        date: new Date(),
+        isOnline: false,
+      });
+    }
+  }, [open, form]);
+
   // Focus on mount when dialog opens
   useEffect(() => {
     if (open) {
@@ -146,6 +159,13 @@ export function AddExpenseDialog({
   const onSubmit = (data: ExpenseFormValues) => {
     addExpense(data);
     setOpen(false);
+    form.reset({
+      description: '',
+      amount: undefined,
+      category: '',
+      date: new Date(),
+      isOnline: false,
+    });
   };
 
   return (
@@ -195,7 +215,7 @@ export function AddExpenseDialog({
         }
       >
         <Form {...form}>
-          <form id="add-expense-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 pt-0.5">
+          <form id="add-expense-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 pt-0.5 overflow-x-hidden max-w-full">
             {/* Amount input */}
             <FormField
               control={form.control}
@@ -242,7 +262,7 @@ export function AddExpenseDialog({
                   <FormControl>
                     <Input 
                       placeholder="What did you buy?" 
-                      className="h-11 rounded-xl bg-background/50 border-input focus-visible:ring-2 focus-visible:ring-primary transition-all duration-200 text-sm font-medium"
+                      className="h-11 rounded-xl bg-background/50 border-input focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary transition-all duration-200 text-sm font-medium focus-visible:outline-none"
                       {...field} 
                     />
                   </FormControl>
@@ -268,7 +288,10 @@ export function AddExpenseDialog({
                   <FormControl>
                     <div>
                       {allocatedCategories.length > 0 ? (
-                        <div className="flex gap-2 overflow-x-auto pb-1 px-1 scrollbar-thin scrollbar-thumb-muted -mx-6 px-6">
+                        <div 
+                          data-allow-modal-horizontal-scroll="true"
+                          className="flex gap-2 overflow-x-auto pb-1 px-1 scrollbar-thin scrollbar-thumb-muted -mx-6 px-6 max-w-[calc(100%+48px)] overflow-y-hidden"
+                        >
                           {allocatedCategories.map((cat: Category) => {
                             const isSelected = field.value === cat.name;
                             return (

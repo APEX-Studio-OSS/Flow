@@ -5,6 +5,7 @@
     <color name="android_status_bar_dark">#121212</color>
     <color name="android_navigation_bar_dark">#121212</color>
     <color name="window_background_dark">#121212</color>
+    <color name="splash_background">#FAFAFA</color>
     
 
 

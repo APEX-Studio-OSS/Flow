@@ -4,10 +4,10 @@
 
 | Version | Support Status |
 | ------- | -------------- |
-| 1.0.x   | Supported      |
-| < 1.0.0 | Not supported  |
+| 1.1.x   | Supported      |
+| < 1.1.0 | Not supported  |
 
-Flow 1.0.x is the currently supported public release line. Security reports are reviewed and handled on a best-effort basis by the maintainer.
+Flow 1.1.x is the currently supported public release line. Security reports are reviewed and handled on a best-effort basis by the maintainer.
 
 ## Reporting a Vulnerability
 

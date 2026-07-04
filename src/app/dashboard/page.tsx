@@ -129,7 +129,7 @@ export default function DashboardPage() {
   const pillVariants = pillMotion(shouldReduceMotion);
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 max-w-5xl pt-4 sm:pt-6 pb-[calc(var(--safe-area-bottom)+7.5rem)] pl-[calc(1rem+var(--safe-area-left))] pr-[calc(1rem+var(--safe-area-right))]">
+    <div className="container mx-auto p-4 sm:p-6 max-w-5xl pt-2 sm:pt-4 pb-[calc(var(--safe-area-bottom)+5.5rem)] pl-[calc(1rem+var(--safe-area-left))] pr-[calc(1rem+var(--safe-area-right))]">
       <motion.div
         variants={containerVariants}
         initial={hasAnimated ? "visible" : "hidden"}

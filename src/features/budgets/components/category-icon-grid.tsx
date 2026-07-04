@@ -12,7 +12,7 @@ interface CategoryIconGridProps {
 const curatedIcons = [
   'ShoppingCart', 'UtensilsCrossed', 'Car', 'Ticket',
   'HeartPulse', 'Zap', 'Home', 'Briefcase',
-  'Plane', 'Gift', 'PiggyBank', 'Book',
+  'Plane', 'Gift', 'Coins', 'Book',
   'Landmark', 'User', 'MoreHorizontal', 'Circle'
 ];
 

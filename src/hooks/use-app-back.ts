@@ -46,7 +46,9 @@ export function useAppBack() {
           activeEl.hasAttribute('contenteditable'))
       );
       const stackInfo = OverlayStack.getStackInfo();
-      console.log(`[DEBUG BACK] [Start] pathname=${cleanPath}, historyLength=${typeof window !== 'undefined' ? window.history.length : 0}, keyboardFocused=${isInputFocused}, focusedElement=${focusedDesc}, overlayCount=${stackInfo.count}, overlayEntries=${JSON.stringify(stackInfo.entries)}`);
+      if (process.env.NODE_ENV === 'development') {
+        console.log(`[DEBUG BACK] [Start] pathname=${cleanPath}, historyLength=${typeof window !== 'undefined' ? window.history.length : 0}, keyboardFocused=${isInputFocused}, focusedElement=${focusedDesc}, overlayCount=${stackInfo.count}, overlayEntries=${JSON.stringify(stackInfo.entries)}`);
+      }
     }
 
     // 1. Controlled Overlay Stack Close

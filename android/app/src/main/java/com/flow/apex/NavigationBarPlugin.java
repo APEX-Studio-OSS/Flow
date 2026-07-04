@@ -4,7 +4,8 @@ import android.graphics.Color;
 import android.os.Build;
 import android.view.View;
 import android.view.Window;
-import android.view.WindowInsetsController;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -39,29 +40,20 @@ public class NavigationBarPlugin extends Plugin {
                 int color = Color.parseColor(androidColor);
                 window.setNavigationBarColor(color);
 
+                // Locate and update background scrim on Android 10/API 29
+                View scrim = window.getDecorView().findViewWithTag("navigation_bar_scrim");
+                if (scrim != null) {
+                    scrim.setBackgroundColor(color);
+                }
+
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                     window.setNavigationBarContrastEnforced(false);
                 }
 
-                // Handle system navigation bar icon styling (dark vs light icons)
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                    WindowInsetsController controller = window.getInsetsController();
-                    if (controller != null) {
-                        int flag = WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-                        controller.setSystemBarsAppearance(
-                            darkIcons ? flag : 0,
-                            flag
-                        );
-                    }
-                } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    View decorView = window.getDecorView();
-                    int flags = decorView.getSystemUiVisibility();
-                    if (darkIcons) {
-                        flags |= View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                    } else {
-                        flags &= ~View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-                    }
-                    decorView.setSystemUiVisibility(flags);
+                // Handle system navigation bar icon styling (dark vs light icons) using AndroidX compat
+                WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, window.getDecorView());
+                if (controller != null) {
+                    controller.setAppearanceLightNavigationBars(darkIcons);
                 }
                 call.resolve();
             } catch (Exception e) {

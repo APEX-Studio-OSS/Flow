@@ -93,6 +93,19 @@ export function EditExpenseDialog({ expense, open, onOpenChange, onAfterClose }:
     }
   }, [expense, form]);
 
+  // Reset form to original values on open to discard unsaved edits from previous session
+  useEffect(() => {
+    if (open && expense) {
+      form.reset({
+        description: expense.description,
+        amount: expense.amount,
+        category: expense.category,
+        date: expense.date instanceof Date ? expense.date : new Date(expense.date),
+        isOnline: expense.isOnline,
+      });
+    }
+  }, [open, expense, form]);
+
   const watchedDate = form.watch('date');
   
   const expenseMonthKey = useMemo(() => {
@@ -177,7 +190,7 @@ export function EditExpenseDialog({ expense, open, onOpenChange, onAfterClose }:
         }
       >
         <Form {...form}>
-          <form id="edit-expense-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 pt-0.5">
+          <form id="edit-expense-form" onSubmit={form.handleSubmit(onSubmit)} className="space-y-3 pt-0.5 overflow-x-hidden max-w-full">
             {/* Amount */}
             <FormField
               control={form.control}
@@ -224,7 +237,7 @@ export function EditExpenseDialog({ expense, open, onOpenChange, onAfterClose }:
                   <FormControl>
                     <Input 
                       placeholder="What was this for?" 
-                      className="h-11 rounded-xl bg-background/50 border-input focus-visible:ring-2 focus-visible:ring-primary transition-all duration-200 text-sm font-medium"
+                      className="h-11 rounded-xl bg-background/50 border-input focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary transition-all duration-200 text-sm font-medium focus-visible:outline-none"
                       {...field} 
                     />
                   </FormControl>
@@ -250,7 +263,10 @@ export function EditExpenseDialog({ expense, open, onOpenChange, onAfterClose }:
                   <FormControl>
                     <div>
                       {allocatedCategories.length > 0 ? (
-                        <div className="flex gap-2 overflow-x-auto pb-1 px-1 scrollbar-thin scrollbar-thumb-muted -mx-6 px-6">
+                        <div 
+                          data-allow-modal-horizontal-scroll="true"
+                          className="flex gap-2 overflow-x-auto pb-1 px-1 scrollbar-thin scrollbar-thumb-muted -mx-6 px-6 max-w-[calc(100%+48px)] overflow-y-hidden"
+                        >
                           {allocatedCategories.map((cat: Category) => {
                             const isSelected = field.value === cat.name;
                             return (

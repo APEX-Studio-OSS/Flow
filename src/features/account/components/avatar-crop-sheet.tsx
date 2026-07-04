@@ -1,5 +1,7 @@
 'use client';
 
+/* eslint-disable @next/next/no-img-element */
+
 import React, { useState, useEffect } from 'react';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
 import { Capacitor } from '@capacitor/core';
@@ -348,45 +350,126 @@ export function AvatarCropSheet({
     if (!isOpen || !imageSrc) {
       setDecodedImage(null);
       setIsMediaLoaded(false);
+      setCropError(null);
       return;
     }
 
+    const currentSrc = imageSrc;
+
     logAvatarDebug('AvatarCropSheet: monitoring imageSrc loading', {
-      prefix: imageSrc.substring(0, 50),
-      length: imageSrc.length
+      prefix: currentSrc.substring(0, 50),
+      length: currentSrc.length
     });
 
     setIsMediaLoaded(false);
     setCropError(null);
 
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = async () => {
-      logAvatarDebug('AvatarCropSheet Programmatic Loader: image loaded', {
-        complete: img.complete,
-        naturalWidth: img.naturalWidth,
-        naturalHeight: img.naturalHeight
-      });
+    let active = true;
+
+    async function processImageSource() {
       try {
-        if ('decode' in img) {
-          await img.decode();
-          logAvatarDebug('AvatarCropSheet Programmatic Loader: decode() success');
+        const tryLoadImageElement = (imgSrc: string): Promise<HTMLImageElement> => {
+          return new Promise((resolve, reject) => {
+            const img = new Image();
+            if (imgSrc.startsWith('http://') || imgSrc.startsWith('https://')) {
+              img.crossOrigin = 'anonymous';
+            }
+            img.onload = async () => {
+              logAvatarDebug('processImageSource: image loaded successfully');
+              if ('decode' in img) {
+                try {
+                  await img.decode();
+                  logAvatarDebug('processImageSource: image decode() success');
+                } catch (e) {
+                  logAvatarDebug('processImageSource: image decode() failed (non-fatal, continuing)', e);
+                }
+              }
+              resolve(img);
+            };
+            img.onerror = (e) => {
+              logAvatarDebug('processImageSource: image load failed', e);
+              reject(new Error('Image failed to load. Please try another image.'));
+            };
+            img.src = imgSrc;
+          });
+        };
+
+        let resolvedSrc = currentSrc;
+        // Convert native path if Capacitor native is detected
+        if (resolvedSrc.startsWith('content://') || resolvedSrc.startsWith('file://')) {
+          resolvedSrc = Capacitor.convertFileSrc(resolvedSrc);
+          logAvatarDebug(`processImageSource: converted native file path to web source: ${resolvedSrc}`);
         }
 
-        // 14. Use a unique crop-session ID so stale callbacks from earlier sessions cannot mutate current
-        const newSessionId = Math.random().toString(36).substring(2, 11);
+        let loadedImg: HTMLImageElement | null = null;
 
-        // 11. On every new crop session, create fresh draft state after selected image has decoded.
-        // Never reuse zoom, offsets, pointer maps, drag velocity, or animation values from a previous session.
-        const baseScale = Math.max(cropSizeRef.current / img.naturalWidth, cropSizeRef.current / img.naturalHeight);
+        // Try Loading Direct
+        try {
+          loadedImg = await tryLoadImageElement(resolvedSrc);
+        } catch (err: any) {
+          logAvatarDebug(`processImageSource: direct load failed: ${err.message}. Trying Blob FileReader fallback...`);
+          
+          if (resolvedSrc.startsWith('blob:') || resolvedSrc.startsWith('content:') || resolvedSrc.startsWith('http')) {
+            try {
+              const response = await fetch(resolvedSrc);
+              const blob = await response.blob();
+              logAvatarDebug(`processImageSource: fetched blob successfully: size=${blob.size}, type=${blob.type}`);
+              
+              const readerResult = await new Promise<string>((resolveReader, rejectReader) => {
+                const reader = new FileReader();
+                reader.onload = () => resolveReader(reader.result as string);
+                reader.onerror = () => rejectReader(new Error('FileReader failed.'));
+                reader.readAsDataURL(blob);
+              });
+              
+              resolvedSrc = readerResult;
+              loadedImg = await tryLoadImageElement(resolvedSrc);
+            } catch (fallbackErr: any) {
+              logAvatarDebug(`processImageSource: FileReader fallback failed: ${fallbackErr.message}`);
+              throw new Error('Failed to load image preview. Please try another image.');
+            }
+          } else {
+            throw err;
+          }
+        }
+
+        if (!active) return;
+
+        if (!loadedImg || loadedImg.naturalWidth === 0 || loadedImg.naturalHeight === 0) {
+          throw new Error('Image dimensions are zero or invalid.');
+        }
+
+        // Downscale large image if it exceeds 2048px to prevent WebGL/Canvas memory exhaustion
+        const MAX_DIM = 2048;
+        if (loadedImg.naturalWidth > MAX_DIM || loadedImg.naturalHeight > MAX_DIM) {
+          logAvatarDebug(`processImageSource: image size (${loadedImg.naturalWidth}x${loadedImg.naturalHeight}) exceeds ${MAX_DIM}px, downscaling...`);
+          const canvas = document.createElement('canvas');
+          const ratio = Math.min(MAX_DIM / loadedImg.naturalWidth, MAX_DIM / loadedImg.naturalHeight);
+          canvas.width = Math.round(loadedImg.naturalWidth * ratio);
+          canvas.height = Math.round(loadedImg.naturalHeight * ratio);
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(loadedImg, 0, 0, canvas.width, canvas.height);
+            const downscaledUrl = canvas.toDataURL('image/jpeg', 0.85);
+            loadedImg = await tryLoadImageElement(downscaledUrl);
+            resolvedSrc = downscaledUrl;
+          }
+        }
+
+        if (!active) return;
+
+        // Use a unique crop-session ID so stale callbacks from earlier sessions cannot mutate current
+        const newSessionId = Math.random().toString(36).substring(2, 11);
+        const baseScale = Math.max(cropSizeRef.current / loadedImg.naturalWidth, cropSizeRef.current / loadedImg.naturalHeight);
+        
         stateRef.current = {
           sessionId: newSessionId,
           x: 0,
           y: 0,
           zoom: 1.0,
           baseScale,
-          naturalWidth: img.naturalWidth,
-          naturalHeight: img.naturalHeight,
+          naturalWidth: loadedImg.naturalWidth,
+          naturalHeight: loadedImg.naturalHeight,
           isDragging: false,
           startX: 0,
           startY: 0,
@@ -397,7 +480,7 @@ export function AvatarCropSheet({
         };
 
         setCropDraft({
-          sourceUrl: imageSrc,
+          sourceUrl: resolvedSrc,
           baseScale,
           zoom: 1.0,
           offsetX: 0,
@@ -405,10 +488,9 @@ export function AvatarCropSheet({
           sessionId: newSessionId
         });
 
-        setDecodedImage(imageSrc);
+        setDecodedImage(resolvedSrc);
         setIsMediaLoaded(true);
 
-        // Update display refs
         if (sliderRef.current) {
           sliderRef.current.value = '1';
         }
@@ -416,15 +498,18 @@ export function AvatarCropSheet({
           zoomDisplayRef.current.innerText = '100%';
         }
       } catch (err: any) {
-        logAvatarDebug('AvatarCropSheet Programmatic Loader: decode() failed', { error: err.message });
-        setCropError('Failed to load image preview.');
+        logAvatarDebug('processImageSource fatal error:', err);
+        if (active) {
+          setCropError(err.message || 'Failed to load image preview. Please try another image.');
+        }
       }
+    }
+
+    void processImageSource();
+
+    return () => {
+      active = false;
     };
-    img.onerror = () => {
-      logAvatarDebug('AvatarCropSheet Programmatic Loader: image failed to load');
-      setCropError('Failed to load image preview. Please try another image.');
-    };
-    img.src = imageSrc;
   }, [imageSrc, isOpen]);
 
   // Apply initial transform when image mounts or isMediaLoaded becomes true
@@ -755,7 +840,7 @@ export function AvatarCropSheet({
       floating={true}
       className="p-5 select-none flex flex-col gap-0 overflow-hidden"
       style={{
-        maxHeight: 'calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px) - 24px)'
+        maxHeight: 'calc(100dvh - var(--safe-area-top, 0px) - var(--safe-area-bottom, 0px) - 24px)'
       }}
     >
       <div className="flex flex-row items-start justify-between gap-4 w-full flex-shrink-0 pb-3">
@@ -812,13 +897,24 @@ export function AvatarCropSheet({
 
           {(!isMediaLoaded || !decodedImage) && (
             <div 
-              className="flex flex-col items-center justify-center bg-neutral-900/80 gap-2 select-none z-10"
+              className="flex flex-col items-center justify-center bg-neutral-900/80 gap-2 select-none z-10 text-center px-4"
               style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}
             >
-              <Loader2 className="h-8 w-8 text-primary animate-spin" />
-              <span className="text-xs font-semibold text-muted-foreground select-none">
-                Loading preview...
-              </span>
+              {cropError ? (
+                <>
+                  <X className="h-8 w-8 text-destructive animate-none mx-auto mb-1" />
+                  <span className="text-xs font-semibold text-destructive select-none">
+                    Failed to load preview
+                  </span>
+                </>
+              ) : (
+                <>
+                  <Loader2 className="h-8 w-8 text-primary animate-spin mx-auto" />
+                  <span className="text-xs font-semibold text-muted-foreground select-none">
+                    Loading preview...
+                  </span>
+                </>
+              )}
             </div>
           )}
         </div>

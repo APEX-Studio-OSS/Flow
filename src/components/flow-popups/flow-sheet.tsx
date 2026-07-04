@@ -264,8 +264,8 @@ export function FlowSheet({
                   exit="exit"
                   style={{
                     transform: (dragToDismiss && (isDragging || dragOffset > 0)) ? `translateY(${dragOffset}px)` : undefined,
-                    transition: (dragToDismiss && isDragging) ? 'none' : 'transform 0.24s cubic-bezier(0.32, 0.94, 0.6, 1)',
-                    bottom: floating ? 'calc(env(safe-area-inset-bottom, 0px) + 12px)' : '0px',
+                    transition: (dragToDismiss && isDragging) ? 'none' : 'transform 0.24s cubic-bezier(0.32, 0.94, 0.6, 1), bottom 0.18s cubic-bezier(0.32, 0.94, 0.6, 1)',
+                    bottom: floating ? 'calc(var(--usable-bottom) + 12px)' : 'var(--keyboard-height, 0px)',
                   }}
                   className="fixed inset-x-0 z-[60] flex justify-center px-3 sm:px-4 focus:outline-none pointer-events-none"
                 >
@@ -274,12 +274,17 @@ export function FlowSheet({
                     onPointerMove={dragToDismiss ? handlePointerMove : undefined}
                     onPointerUp={dragToDismiss ? handlePointerUp : undefined}
                     onPointerCancel={dragToDismiss ? handlePointerUp : undefined}
-                    style={style}
+                    style={{
+                      ...style,
+                      maxHeight: floating 
+                        ? 'calc(var(--visual-viewport-height) - 44px)' 
+                        : 'calc(var(--visual-viewport-height) - 32px)'
+                    }}
                     className={cn(
                       "w-full max-w-md bg-card border border-border shadow-2xl flex flex-col pointer-events-auto focus:outline-none overflow-hidden",
                       floating
                         ? "rounded-[28px] p-5 gap-3"
-                        : "rounded-t-[32px] p-6 pb-[calc(1.5rem+var(--safe-area-bottom))] border-t border-x gap-4 max-h-[85dvh] overflow-y-auto",
+                        : "rounded-t-[32px] p-6 pb-[calc(1.5rem+var(--safe-area-bottom))] border-t border-x gap-4 overflow-y-auto overflow-x-hidden scrollable-area",
                       className
                     )}
                   >

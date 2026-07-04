@@ -9,7 +9,7 @@ const config: CapacitorConfig = {
   },
   plugins: {
     Keyboard: {
-      resizeOnFullScreen: true
+      resizeOnFullScreen: false
     },
     SplashScreen: {
       launchShowDuration: 30000,

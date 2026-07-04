@@ -301,11 +301,15 @@ export function FlowFloatingSheet({
                   initial="hidden"
                   animate="visible"
                   exit="exit"
+                  style={{
+                    bottom: variant === 'submenu'
+                      ? 'calc(var(--usable-bottom) + 20px)'
+                      : 'calc(var(--usable-bottom) + 12px)',
+                    transition: 'bottom 0.18s cubic-bezier(0.32, 0.94, 0.6, 1)'
+                  }}
                   className={cn(
                     "fixed inset-x-0 z-[60] flex justify-center focus:outline-none pointer-events-none",
-                    variant === 'submenu'
-                      ? "bottom-[max(24px,calc(env(safe-area-inset-bottom)+20px))] px-6 z-[70]"
-                      : "bottom-[max(16px,calc(env(safe-area-inset-bottom)+12px))] px-4"
+                    variant === 'submenu' ? "px-6 z-[70]" : "px-4"
                   )}
                 >
                   <div
@@ -313,12 +317,15 @@ export function FlowFloatingSheet({
                     onPointerMove={handlePointerMove}
                     onPointerUp={handlePointerUp}
                     onPointerCancel={handlePointerUp}
-                    style={style}
+                    style={{
+                      ...style,
+                      maxHeight: 'calc(var(--visual-viewport-height) - 32px)'
+                    }}
                     className={cn(
                       "flex flex-col pointer-events-auto focus:outline-none overflow-hidden select-none",
                       variant === 'submenu'
-                        ? "w-[calc(100vw-48px)] max-w-[400px] rounded-[24px] bg-card border border-border/80 p-4 shadow-[0_25px_60px_rgba(0,0,0,0.35)] max-h-[75dvh] gap-3"
-                        : "w-[calc(100vw-32px)] max-w-md rounded-[28px] bg-card border border-border p-4 px-5 pb-5 shadow-2xl max-h-[80dvh] gap-3",
+                        ? "w-[calc(100vw-48px)] max-w-[400px] rounded-[24px] bg-card border border-border/80 p-4 shadow-[0_25px_60px_rgba(0,0,0,0.35)] gap-3"
+                        : "w-[calc(100vw-32px)] max-w-md rounded-[28px] bg-card border border-border p-4 px-5 pb-5 shadow-2xl gap-3",
                       className
                     )}
                   >

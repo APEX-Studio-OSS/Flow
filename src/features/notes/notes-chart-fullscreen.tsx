@@ -94,48 +94,27 @@ export function NotesChartFullscreen({ notes, onClose }: NotesChartFullscreenPro
     };
   }, [onClose]);
 
-  // Track orientation change and resize events with settling logic
+  // Track container dimensions dynamically with ResizeObserver
   useEffect(() => {
-    let timeoutId: any;
-    const updateDimensions = (retries = 0) => {
-      if (containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
+    if (!containerRef.current) return;
+
+    const observer = new ResizeObserver((entries) => {
+      if (!entries || entries.length === 0) return;
+      const { width, height } = entries[0].contentRect;
+      if (width > 0 && height > 0) {
+        window.requestAnimationFrame(() => {
           setDimensions({
-            width: Math.floor(rect.width),
-            height: Math.floor(rect.height)
+            width: Math.floor(width),
+            height: Math.floor(height)
           });
-        } else if (retries < 10) {
-          timeoutId = setTimeout(() => {
-            updateDimensions(retries + 1);
-          }, 50);
-        } else {
-          setDimensions(null);
-        }
-      } else {
-        setDimensions(null);
+        });
       }
-    };
+    });
 
-    const handleEvent = () => {
-      setDimensions(null);
-      if (timeoutId) clearTimeout(timeoutId);
-      timeoutId = setTimeout(() => {
-        updateDimensions();
-      }, 150);
-    };
-
-    updateDimensions();
-
-    window.addEventListener('resize', handleEvent);
-    window.addEventListener('orientationchange', handleEvent);
-    document.addEventListener('fullscreenchange', handleEvent);
+    observer.observe(containerRef.current);
 
     return () => {
-      if (timeoutId) clearTimeout(timeoutId);
-      window.removeEventListener('resize', handleEvent);
-      window.removeEventListener('orientationchange', handleEvent);
-      document.removeEventListener('fullscreenchange', handleEvent);
+      observer.disconnect();
     };
   }, []);
 
@@ -146,7 +125,15 @@ export function NotesChartFullscreen({ notes, onClose }: NotesChartFullscreenPro
   ];
 
   return (
-    <div className="fixed inset-0 z-50 bg-background flex flex-col p-4 select-none overflow-hidden w-screen h-screen">
+    <div 
+      style={{
+        paddingTop: 'calc(var(--safe-area-top, 0px) + 12px)',
+        paddingBottom: 'calc(var(--safe-area-bottom, 0px) + 12px)',
+        paddingLeft: 'calc(var(--safe-area-left, 0px) + 16px)',
+        paddingRight: 'calc(var(--safe-area-right, 0px) + 16px)',
+      }}
+      className="fixed inset-0 z-50 bg-background flex flex-col select-none overflow-hidden w-screen h-screen"
+    >
       {/* Top Header Row */}
       <div className="flex items-center justify-between border-b border-border/40 pb-3 mb-3 flex-shrink-0">
         <div className="flex items-center gap-3">
