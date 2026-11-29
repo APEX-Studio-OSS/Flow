@@ -1,16 +1,22 @@
 # Flow Maintainer Guide
 
-The official Flow repository and releases are maintained by APEX Studio. We do not accept external code contributions. You can use, modify, and share your own copy under the [Apache License 2.0](LICENSE).
+## Open Source, Maintainer-Only Development
+
+Flow’s source code is public so anyone can inspect how it works. The [Apache License 2.0](LICENSE) allows you to use, fork, modify, and redistribute your own copy under its terms.
+
+APEX Studio maintainers review and merge changes to the official repository and publish official releases. We do not accept external pull requests or patches. That policy applies to the official repository, not to what you can do with your own fork under the license.
+
+Maintainers review and apply dependency updates manually. This repository does not use Dependabot.
 
 For bugs or product feedback, use [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html). Report security concerns privately as described in [SECURITY.md](SECURITY.md).
 
-Flow is a local-first Android expense tracking app by APEX Studio. Contributions should preserve the app's privacy-first design, Android compatibility, project structure, and user-focused experience.
+Flow is a local-first Android expense tracking app by APEX Studio. Changes to the official repository should preserve the app's privacy-first design, Android compatibility, project structure, and user-focused experience.
 
 ## Project Scope
 
 Flow is focused on regular personal expense tracking and offline-first money organization.
 
-Contributions should stay aligned with the current product direction:
+Changes should stay aligned with the current product direction:
 
 * Local-first expense tracking.
 * Budget planning.
@@ -127,7 +133,7 @@ Flow uses:
 * Framer Motion.
 * Capacitor Android.
 
-Contributions should:
+When making changes, maintainers should:
 
 * Use existing project patterns.
 * Prefer small, readable changes.
@@ -139,7 +145,7 @@ Contributions should:
 
 ## Privacy and Security Expectations
 
-Contributions must not introduce:
+Changes must not introduce:
 
 * Required accounts.
 * Hosted backend dependency.
@@ -162,8 +168,8 @@ Update relevant documentation when needed:
 
 ## Code of Conduct
 
-All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Maintainers are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-By contributing to Flow, you agree that your contributions will be licensed under the Apache License 2.0.
+Flow is licensed under the [Apache License 2.0](LICENSE). Changes merged into the official repository are distributed under the same license.
