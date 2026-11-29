@@ -37,9 +37,7 @@ Flow does not provide banking integration, investment tracking, tax filing, remo
 
 The signed Android APK for Flow is available from the [GitHub Releases page](https://github.com/APEX-Studio-OSS/Flow/releases).
 
-Download the latest version APK from the release assets and install it on an Android device to start using Flow.
-
-A SHA-256 checksum file is also provided for users who want to verify the APK before installation.
+On the latest release, expand **Assets** and download the `.apk` file. The matching `.sha256` checksum is in the same section if you want to verify the download before installing it.
 
 ## Tech Stack
 
