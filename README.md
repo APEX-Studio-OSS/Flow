@@ -111,7 +111,7 @@ Build outputs, dependency folders, local configuration files, and signing materi
 
 ## Documentation
 
-* [Contributing Guidelines](CONTRIBUTING.md)
+* [Maintainer Guide](CONTRIBUTING.md)
 * [Security Policy](SECURITY.md)
 * [Privacy Policy](PRIVACY.md)
 * [Code of Conduct](CODE_OF_CONDUCT.md)
@@ -122,11 +122,11 @@ Build outputs, dependency folders, local configuration files, and signing materi
 
 Please do not report security vulnerabilities through public GitHub issues. Follow the responsible disclosure process described in [SECURITY.md](SECURITY.md).
 
-## Contributing
+## Project Maintenance
 
-Contributions are welcome when they preserve Flow's local-first design, privacy boundaries, Android compatibility, and project structure.
+The official Flow repository and releases are maintained by APEX Studio. We do not accept external code contributions. You can use, modify, and share your own copy under the [Apache License 2.0](LICENSE).
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening issues or pull requests.
+For bugs or product feedback, use [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html). Report security concerns privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
