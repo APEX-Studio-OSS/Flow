@@ -1,6 +1,8 @@
-# Contributing to Flow
+# Flow Maintainer Guide
 
-Thank you for your interest in contributing to Flow.
+The official Flow repository and releases are maintained by APEX Studio. We do not accept external code contributions. You can use, modify, and share your own copy under the [Apache License 2.0](LICENSE).
+
+For bugs or product feedback, use [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html). Report security concerns privately as described in [SECURITY.md](SECURITY.md).
 
 Flow is a local-first Android expense tracking app by APEX Studio. Contributions should preserve the app's privacy-first design, Android compatibility, project structure, and user-focused experience.
 
@@ -20,7 +22,7 @@ Contributions should stay aligned with the current product direction:
 
 Flow does not currently include banking integration, investment tracking, tax filing, hosted account sync, cloud database sync, or financial advice.
 
-## Before Contributing
+## Before Making Changes
 
 Before opening an issue or pull request:
 
@@ -75,9 +77,9 @@ npm run android:debug
 
 Official signed release builds are created and published only by the maintainer. Do not commit signing keys, keystores, signing properties, APK files, AAB files, generated Android release outputs, or local machine configuration files.
 
-## Issue Guidelines
+## Issue Guidelines for Maintainers
 
-Use the repository issue templates when opening issues.
+Use the repository issue templates for internal tracking. Direct users to [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html) for product feedback.
 
 Good issue reports should include:
 
@@ -93,7 +95,7 @@ Please do not include personal finance data, private backup files, signing keys,
 
 Security vulnerabilities should not be reported through public issues. Follow the process in [SECURITY.md](SECURITY.md).
 
-## Pull Request Guidelines
+## Maintainer Pull Requests
 
 Pull requests should be focused, tested, and easy to review.
 
