@@ -24,9 +24,9 @@ Flow does not currently include banking integration, investment tracking, tax fi
 
 ## Before Making Changes
 
-Before opening an issue or pull request:
+Before opening a maintainer pull request:
 
-* Check existing issues and pull requests.
+* Check existing pull requests and internal reports to avoid duplicating work.
 * Keep changes focused and easy to review.
 * Avoid unrelated refactors.
 * Avoid adding large dependencies without a strong reason.
@@ -79,7 +79,7 @@ Official signed release builds are created and published only by the maintainer.
 
 ## Issue Guidelines for Maintainers
 
-Use the repository issue templates for internal tracking. Direct users to [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html) for product feedback.
+GitHub Issues is disabled for this repository. Use the issue templates as a reference when recording reports internally. Direct users to [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html) for product feedback.
 
 Good issue reports should include:
 
