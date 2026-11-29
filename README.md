@@ -35,7 +35,7 @@ Flow does not provide banking integration, investment tracking, tax filing, remo
 
 [Install Flow on Google Play](https://play.google.com/store/apps/details?id=com.flow.apex) for the recommended Android installation.
 
-The signed Android APK for Flow is available from the GitHub Releases page.
+The signed Android APK for Flow is available from the [GitHub Releases page](https://github.com/APEX-Studio-OSS/Flow/releases).
 
 Download the latest version APK from the release assets and install it on an Android device to start using Flow.
 
