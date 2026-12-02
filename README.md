@@ -124,7 +124,7 @@ Please do not report security vulnerabilities through public GitHub issues. Foll
 
 The official Flow repository and releases are maintained by APEX Studio. We do not accept external code contributions. You can use, modify, and share your own copy under the [Apache License 2.0](LICENSE).
 
-For bugs or product feedback, use [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html). Report security concerns privately as described in [SECURITY.md](SECURITY.md).
+For bugs or product feedback, use [Flow Help & Support](https://apexstudiooss.com/store/flow/support/). Report security concerns privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
