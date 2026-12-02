@@ -8,7 +8,7 @@ APEX Studio maintainers review and merge changes to the official repository and 
 
 Maintainers review and apply dependency updates manually. This repository does not use Dependabot.
 
-For bugs or product feedback, use [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html). Report security concerns privately as described in [SECURITY.md](SECURITY.md).
+For bugs or product feedback, use [Flow Help & Support](https://apexstudiooss.com/store/flow/support/). Report security concerns privately as described in [SECURITY.md](SECURITY.md).
 
 Flow is a local-first Android expense tracking app by APEX Studio. Changes to the official repository should preserve the app's privacy-first design, Android compatibility, project structure, and user-focused experience.
 
@@ -85,7 +85,7 @@ Official signed release builds are created and published only by the maintainer.
 
 ## Issue Guidelines for Maintainers
 
-GitHub Issues is disabled for this repository. Use the issue templates as a reference when recording reports internally. Direct users to [Flow Help & Support](https://apex-studio-oss.github.io/Flow-Website/help-support.html) for product feedback.
+GitHub Issues is disabled for this repository. Use the issue templates as a reference when recording reports internally. Direct users to [Flow Help & Support](https://apexstudiooss.com/store/flow/support/) for product feedback.
 
 Good issue reports should include:
 

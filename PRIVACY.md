@@ -1,5 +1,7 @@
 # Privacy Policy
 
+The public version is available on the [official Flow website](https://apexstudiooss.com/store/flow/privacy/).
+
 Flow is a local-first Android expense tracking app by APEX Studio.
 
 Flow is designed so personal finance data stays on the user's device. The app does not require an account, hosted backend, cloud database, or remote synchronization service.
@@ -40,7 +42,7 @@ Flow does not include built-in analytics, advertising tracking, hosted account l
 
 ## Data Deletion
 
-Users can delete Flow data from inside the app through available reset, logout, or clear-data flows.
+In Flow, open **Account → Reset Data** and follow the confirmation steps. Flow requires you to export a backup before continuing with this reset.
 
 Users may also remove app data by uninstalling Flow or clearing the app's storage from Android system settings.
 
@@ -63,4 +65,4 @@ This privacy policy may be updated when Flow's features, permissions, or data ha
 
 ## Contact
 
-Privacy-related questions should be directed through the official APEX Studio GitHub organization or the Flow repository maintainer profile.
+For questions about Flow’s privacy policy, email [APEX Studio Support](mailto:apexstudio.support@gmail.com). Do not include personal expense data or backup files.
