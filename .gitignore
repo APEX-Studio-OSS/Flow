@@ -8,12 +8,13 @@ dist/
 build/
 .turbo/
 .cache/
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 
 # Test and coverage
 coverage/
 
 # Debug and log files
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -23,6 +24,9 @@ pnpm-debug.log*
 .env
 .env.*
 !.env.example
+
+# Personal data exported by Flow
+flow-backup-*.json
 
 # Capacitor Android build and Kotlin caches
 android/.gradle/
@@ -44,6 +48,8 @@ android/app/debug/
 *.idsig
 *.jks
 *.keystore
+*.p12
+*.pfx
 keystore.properties
 signing.properties
 

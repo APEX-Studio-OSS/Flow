@@ -1,167 +1,42 @@
 # Contributing to Flow
 
-Thank you for your interest in contributing to Flow.
+APEX Studio welcomes bug reports and product suggestions. Only APEX Studio maintainers review and merge changes to the official repository and publish releases. We do not accept external pull requests or patches.
 
-Flow is a local-first Android expense tracking app by APEX Studio. Contributions should preserve the app's privacy-first design, Android compatibility, project structure, and user-focused experience.
+You can inspect, fork, modify and redistribute your own copy under the [Apache License 2.0](LICENSE). The maintainer policy applies to the official repository.
 
-## Project Scope
+## Where to send feedback
 
-Flow is focused on regular personal expense tracking and offline-first money organization.
+GitHub Issues is disabled for Flow. The forms under [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/) help maintainers record reports internally.
 
-Contributions should stay aligned with the current product direction:
+| Topic | Contact |
+| --- | --- |
+| Installation, updates and backups | Check [Flow Help and Support](https://apexstudiooss.com/store/flow/support/) first. |
+| A bug or feature request | Email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Flow%20feedback). |
+| Suspected vulnerability or exposed data | Follow the [private reporting instructions](SECURITY.md). |
+| How Flow handles your information | See the [privacy policy](PRIVACY.md). |
+| Harassment or another conduct concern | Follow the [code of conduct](CODE_OF_CONDUCT.md). |
 
-* Local-first expense tracking.
-* Budget planning.
-* Finance notes.
-* Graph and insight views.
-* Backup and restore flows.
-* Android app packaging through Capacitor.
-* Privacy-focused, account-free app behavior.
+## Report a bug
 
-Flow does not currently include banking integration, investment tracking, tax filing, hosted account sync, cloud database sync, or financial advice.
+Include your Flow version, installation source, Android version, device model and the screen where the problem occurred. Give the shortest steps, what you expected and what happened. Mention whether data appears missing or a backup is involved. If repeating a step could erase data, stop and describe what you remember.
 
-## Before Contributing
+For a calculation problem, use fictional values. For example, with a monthly category limit of 100 and one purchase of 25 in that category, you would expect 75 remaining. Tell us which month and filters you selected and where you saw a different result.
 
-Before opening an issue or pull request:
+**Protect your privacy.** Leave out real transactions, names, account details, personal photos, backup files, credentials and unedited logs. Check screenshots for notifications and other identifying details before sharing.
 
-* Check existing issues and pull requests.
-* Keep changes focused and easy to review.
-* Avoid unrelated refactors.
-* Avoid adding large dependencies without a strong reason.
-* Preserve the existing app architecture, styling approach, and Android workflow.
+## Suggest a feature
 
-## Development Setup
+Describe one task, what makes it difficult, what you would like Flow to do and any workaround you use today. Explain how the change would help with everyday expense tracking.
 
-### Prerequisites
+## For APEX Studio maintainers
 
-Install:
+Start with the [Windows setup and build instructions](README.md#windows-development-setup). Check existing reports and pull requests before opening a new one.
 
-* Node.js 20 or later.
-* npm.
-* Android Studio.
-* Android SDK and Gradle build tools.
+- Keep changes focused. Follow the existing Next.js, React and TypeScript patterns. Preserve mobile layouts, touch targets, Android back navigation and the Capacitor bridge.
+- Protect offline use, local storage, onboarding, reset confirmations and backup compatibility. Avoid unnecessary permissions, hosted account requirements, analytics and remote tracking. Test with fictional records.
+- Review dependencies manually, including changes to [package-lock.json](package-lock.json) and [notices](NOTICE). The project does not use Dependabot for updates.
+- Use `npm run verify` for application changes. For Android changes, sync after the web build and check the debug build on a device. For documentation, check links, forms and commands against the repository.
+- Describe the reason for the change, checks performed, limitations and any remaining device tests. Include redacted screenshots for visual changes. Update the [changelog](CHANGELOG.md) for user-visible changes and review the privacy and security policies when data handling changes.
+- Keep signing keys, passwords, local configuration, backups and build outputs out of Git. Publish official binaries only through the established release channels.
 
-### Install Dependencies
-
-```bash
-npm ci
-```
-
-### Verify the Project
-
-```bash
-npm run verify
-```
-
-The verification workflow checks version alignment, tests, TypeScript, linting, and production build readiness.
-
-### Run Tests
-
-```bash
-npm test
-```
-
-### Sync Android Project
-
-```bash
-npm run android:sync
-```
-
-### Build Android Debug APK
-
-```bash
-npm run android:debug
-```
-
-Official signed release builds are created and published only by the maintainer. Do not commit signing keys, keystores, signing properties, APK files, AAB files, generated Android release outputs, or local machine configuration files.
-
-## Issue Guidelines
-
-Use the repository issue templates when opening issues.
-
-Good issue reports should include:
-
-* A clear title.
-* Steps to reproduce the problem.
-* Expected behavior.
-* Actual behavior.
-* Flow version.
-* Android version and device details, when relevant.
-* Screenshots or screen recordings, when helpful.
-
-Please do not include personal finance data, private backup files, signing keys, passwords, or other sensitive information in issues.
-
-Security vulnerabilities should not be reported through public issues. Follow the process in [SECURITY.md](SECURITY.md).
-
-## Pull Request Guidelines
-
-Pull requests should be focused, tested, and easy to review.
-
-Before opening a pull request:
-
-* Make sure the change matches Flow's scope.
-* Run `npm run verify`.
-* Confirm there are no generated files or private files included.
-* Update documentation when behavior changes.
-* Keep UI changes consistent with the existing mobile-first design.
-* Keep Android and Capacitor behavior stable.
-
-Pull requests should include:
-
-* A clear summary of the change.
-* The reason for the change.
-* Screenshots or recordings for UI changes.
-* Notes about testing performed.
-* Any limitations or follow-up work.
-
-## Code and UI Guidelines
-
-Flow uses:
-
-* Next.js App Router.
-* React.
-* TypeScript.
-* Tailwind CSS.
-* Framer Motion.
-* Capacitor Android.
-
-Contributions should:
-
-* Use existing project patterns.
-* Prefer small, readable changes.
-* Keep TypeScript types clear.
-* Avoid unnecessary global state.
-* Avoid disconnected UI systems.
-* Preserve mobile-first spacing, touch behavior, and Android back-button expectations.
-* Preserve local-first storage and backup behavior.
-
-## Privacy and Security Expectations
-
-Contributions must not introduce:
-
-* Required accounts.
-* Hosted backend dependency.
-* Cloud database sync.
-* Built-in analytics or remote tracking.
-* Unnecessary permissions.
-* Exposure of local finance data.
-* Public storage of signing materials or secrets.
-
-Any change that affects data storage, backups, permissions, security, or privacy must be documented clearly.
-
-## Documentation
-
-Update relevant documentation when needed:
-
-* [README.md](README.md)
-* [CHANGELOG.md](CHANGELOG.md)
-* [PRIVACY.md](PRIVACY.md)
-* [SECURITY.md](SECURITY.md)
-
-## Code of Conduct
-
-All contributors are expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-
-## License
-
-By contributing to Flow, you agree that your contributions will be licensed under the Apache License 2.0.
+Maintainer pull requests into `main` require the **Validate Project** check and a squash merge. Follow the [code of conduct](CODE_OF_CONDUCT.md) throughout review.

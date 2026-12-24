@@ -1,57 +1,49 @@
 name: Feature Request
-description: Suggest an improvement for Flow.
-title: "[Feature]: "
+description: Suggest an improvement to Flow for Android.
+title: "[Feature] "
 labels: ["enhancement"]
 body:
-  - type: textarea
-    id: summary
+  - type: markdown
     attributes:
-      label: Feature Summary
-      description: A clear and concise summary of the proposed feature or improvement.
-    validations:
-      required: true
-  - type: textarea
-    id: problem
-    attributes:
-      label: Problem Or Use Case
-      description: What problem does this feature solve, or what use case does it address?
-    validations:
-      required: true
-  - type: textarea
-    id: solution
-    attributes:
-      label: Proposed Solution
-      description: Describe the changes or functionality you would like to see.
-    validations:
-      required: true
-  - type: textarea
-    id: alternatives
-    attributes:
-      label: Alternatives Considered
-      description: Describe any alternative solutions or workarounds you have considered.
-    validations:
-      required: false
+      value: |
+        Describe one improvement at a time. Use invented amounts and categories. Leave out financial records, personal details and backup files.
+
+        Report suspected vulnerabilities [privately](https://github.com/APEX-Studio-OSS/Flow/security/policy).
+
   - type: dropdown
     id: area
     attributes:
-      label: Platform Area
-      description: Select the primary area of the app affected by this feature.
+      label: Which part of Flow would change?
       options:
         - Expenses
-        - Budgets
+        - Budgets or dashboard
+        - Insights or filters
         - Notes
-        - Graphs
-        - Account/Profile
-        - Import/Export Backup
-        - Android Native
-        - Settings
+        - Account or settings
+        - Backup or restore
+        - Android reminders or Quick Settings
         - Other
     validations:
       required: true
+
   - type: textarea
-    id: context
+    id: need
     attributes:
-      label: Additional Context
-      description: Add any other context or visual examples about the feature request here.
+      label: What are you trying to do?
+      description: Describe the task and what makes it difficult today.
     validations:
-      required: false
+      required: true
+
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: How would you like Flow to work?
+      description: Give an example of the result you want and how it would help.
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: How do you handle this today?
+      description: Mention any alternatives you have tried and what is still missing.

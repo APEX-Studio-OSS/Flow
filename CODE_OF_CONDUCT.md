@@ -1,64 +1,30 @@
-# Code of Conduct
+# Flow Code of Conduct
 
-## Our Pledge
+People use Flow to manage personal finances. Treat a question about a first expense with the same care as a report of lost records. No one should have to reveal what they earn or spend to get help.
 
-Flow is an open-source project by APEX Studio.
+This code applies to everyone, including maintainers, in repository discussions, pull requests, reviews, documentation and other Flow spaces managed by APEX Studio. It also applies when representing Flow or APEX Studio publicly.
 
-We are committed to maintaining a respectful, inclusive, and professional environment for everyone who participates in the Flow project.
+## How we work together
 
-## Our Standards
+- Ask for context before drawing conclusions. Explain a decision in terms someone new to the project can follow.
+- Discuss the behaviour or change under review. Disagree respectfully and give people room to correct mistakes.
+- Use fictional names, amounts and dates. Ask permission before quoting private correspondence or sharing someone else's work.
+- Keep reports focused on the problem at hand. If a screenshot reveals personal details, alert a maintainer privately and avoid reposting it.
 
-Examples of positive behavior include:
+## Unacceptable behaviour
 
-* Being respectful and constructive.
-* Giving and accepting feedback professionally.
-* Focusing on what is best for the project and its users.
-* Communicating clearly and patiently.
-* Respecting different viewpoints, experiences, and skill levels.
+Harassment, discrimination, sexual harassment, threats, intimidation, personal attacks, impersonation, repeated disruption and retaliation are unacceptable. Do not expose private messages, financial records, backups, credentials, signing material or identifying information.
 
-Examples of unacceptable behavior include:
+## Report a concern
 
-* Harassment, intimidation, threats, or personal attacks.
-* Discriminatory, insulting, or derogatory comments.
-* Trolling, disruptive behavior, or repeated off-topic arguments.
-* Sharing private information without permission.
-* Publishing personal finance data, private backup files, credentials, signing keys, or other sensitive material.
-* Any conduct that would reasonably be considered inappropriate in a professional open-source project.
+Email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Flow%20conduct%20report) with the subject **Flow conduct report**. Describe what happened and any immediate risk. Include a link to the relevant conversation when available. Leave out unnecessary personal data. You do not need to confront the person involved.
 
-## Scope
+Keep sensitive details out of public discussions. If a software flaw exposed information, use the [private security reporting process](SECURITY.md).
 
-This Code of Conduct applies to participation in the Flow project, including:
+## How reports are handled
 
-* GitHub issues.
-* Pull requests.
-* Discussions.
-* Code reviews.
-* Documentation contributions.
-* Other project-related communication spaces controlled by the maintainer or APEX Studio.
+APEX Studio maintainers review the context, impact and any pattern of behaviour. We limit sharing to what is needed to review and respond to the report. We may request a correction, remove content, close or lock a discussion, restrict participation temporarily or permanently, or report abuse to GitHub.
 
-It also applies when someone is officially representing Flow or APEX Studio in a project-related context.
+If we missed important context, reply privately with the information you would like us to reconsider.
 
-## Enforcement
-
-The maintainer is responsible for clarifying and enforcing this Code of Conduct.
-
-The maintainer may take appropriate action when behavior does not meet these standards, including:
-
-* Requesting clarification or correction.
-* Editing or removing inappropriate comments or contributions.
-* Closing or locking issues or pull requests.
-* Temporarily or permanently limiting participation in the project.
-
-Enforcement decisions will be made with the goal of protecting the project, its users, and its contributors.
-
-## Reporting
-
-Please do not use public issues for private conduct reports or sensitive personal information.
-
-Conduct concerns should be reported through the official APEX Studio GitHub organization or the repository maintainer profile.
-
-Reports should include enough context to understand the concern, but should not include unnecessary personal data, private finance data, backup files, passwords, signing materials, or other sensitive information.
-
-## Attribution
-
-This Code of Conduct is inspired by common open-source community standards, including the Contributor Covenant.
+This code draws on open-source community standards, including the Contributor Covenant.

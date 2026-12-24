@@ -1,142 +1,92 @@
-# Flow
+# Flow by APEX Studio
 
-Flow is a modern, local-first Android expense tracking app by APEX Studio.
+Flow is a local-first expense tracker for Android 10 and later (API 29+). Record purchases, set monthly budgets and see how much you have left to spend. You can use Flow offline without an online account or a bank connection.
 
-Flow helps users track everyday expenses, organize budgets, keep finance-related notes, and review spending patterns without requiring an account, external server, or cloud database.
+[Flow product page](https://apexstudiooss.com/store/flow/) · [Google Play](https://play.google.com/store/apps/details?id=com.flow.apex) · [GitHub Releases](https://github.com/APEX-Studio-OSS/Flow/releases) · [Help and support](https://apexstudiooss.com/store/flow/support/)
 
-## Highlights
+## Track your spending
 
-* **Expense Tracking**: Track everyday expenses with categories, payment methods, dates, and descriptions.
-* **Budget Planning**: Create category-based budgets and monitor spending progress.
-* **Finance Notes**: Keep finance-related notes, reminders, and personal context alongside expenses.
-* **Graphs & Insights**: Review spending patterns using visual charts and breakdowns.
-* **Backup & Restore**: Export and import local app data using user-controlled backup files.
-* **Local-First Privacy**: Use the app without a required account, hosted backend, or cloud database.
-* **Android Packaging**: Packaged for Android using Capacitor.
+- Record an amount, category, payment method and date. Add a description when you need more context. The **Add Expense** tile in Android Quick Settings opens the expense form directly.
+- Set a monthly spending limit and allocate amounts to categories. Check the dashboard for spending and the remaining balance.
+- Compare spending by category or date in **Insights**. Turn on local expense reminders if you want a prompt to record purchases.
 
-## Privacy-First Design
+Flow also preserves notes and date events in backups. The experimental Notes view is off by default.
 
-Flow is designed around local-first data ownership.
+Flow does not sync between devices, track investments, file taxes or provide financial advice.
 
-* No required account.
-* No hosted backend database.
-* No required cloud synchronization.
-* No built-in analytics or remote tracking.
-* Personal finance data is stored on the user's device.
-* Exported backup files are plain JSON and may contain readable app data.
+## Install and update
 
-Users should store exported backup files carefully and avoid sharing them publicly.
+**Google Play is recommended.** Install and update Flow from its [Play listing](https://play.google.com/store/apps/details?id=com.flow.apex).
 
-## What Flow Does Not Do
+For a direct install, open [GitHub Releases](https://github.com/APEX-Studio-OSS/Flow/releases), expand **Assets** on the latest release and download the signed APK and its matching `.sha256` file. For [Flow 1.1.0](https://github.com/APEX-Studio-OSS/Flow/releases/tag/v1.1.0), run these commands in PowerShell from the download folder.
 
-Flow does not provide banking integration, investment tracking, tax filing, remote account sync, or financial advice. It is designed for regular personal expense tracking and offline-first money organization.
-
-## Download
-
-The signed Android APK for Flow is available from the GitHub Releases page.
-
-Download the latest version APK from the release assets and install it on an Android device to start using Flow.
-
-A SHA-256 checksum file is also provided for users who want to verify the APK before installation.
-
-## Tech Stack
-
-* **Framework**: Next.js App Router
-* **UI Library**: React
-* **Language**: TypeScript
-* **Styling**: Tailwind CSS
-* **Animation**: Framer Motion
-* **Native Android Wrapper**: Capacitor Android
-* **Storage Model**: Local-first client storage with Android native preferences support
-
-## Development Setup
-
-### Prerequisites
-
-Before working on Flow, install:
-
-* Node.js 20 or later
-* npm
-* Android Studio
-* Android SDK and Gradle build tools
-
-### Install Dependencies
-
-```bash
-npm ci
+```powershell
+Get-FileHash -Algorithm SHA256 .\Flow-v1.1.0.apk
+Get-Content .\Flow-v1.1.0.sha256
 ```
 
-### Verify Project
+Compare the full hash with the first value in the checksum file. If they differ, stop. If they match, open the APK on Android and follow the installation prompts.
 
-```bash
+**Update from the same source.** The Google Play and GitHub builds of Flow 1.1.0 use different signing certificates. Android cannot install one over the other. To switch sources or move to another phone, save a backup first.
+
+1. Open **Account → Export Backup**. Find the JSON file in **Downloads → Flow Backup** and confirm you can access it outside Flow. For a new phone, copy the file to that device.
+2. If switching sources on the same phone, uninstall the old build only after checking the backup. Install Flow from your chosen source.
+3. Restore the file during setup or use **Account → Import Backup**. In Account, review the summary before confirming. Import replaces the current local records.
+
+## Privacy and backups
+
+Flow stores your records on your device. It has no hosted account service, built-in tracking or cloud sync. APEX Studio has no server copy to restore. **Exported backups are readable JSON.** Keep them private and remove unwanted copies separately.
+
+Read the [repository privacy policy](PRIVACY.md), [website privacy policy](https://apexstudiooss.com/store/flow/privacy/) and [terms](https://apexstudiooss.com/store/flow/terms/).
+
+## Windows development setup
+
+Open the directory containing [package.json](package.json). Flow uses the Next.js App Router, React, TypeScript, Tailwind CSS and Framer Motion. Capacitor packages the static web export for Android.
+
+| Component | Project configuration |
+| --- | --- |
+| Node.js and npm | The web workflow runs on Node.js 20. Use Node.js 22 or newer for the pinned Capacitor CLI 8.4.0. |
+| Android Studio | Install the Android SDK and build tools. The debug script expects the bundled Java 21 runtime at `C:\Program Files\Android\Android Studio\jbr`. |
+| Android SDK | Minimum API 29, compile and target API 36 |
+| Build tools | Gradle wrapper 8.14.3 and Android Gradle Plugin 8.13.0 |
+| Android identity | Application ID and namespace `com.flow.apex`, version `1.1.0`, version code `2` |
+
+### Install and verify
+
+From the project root, install the locked dependencies and run the verification script.
+
+```powershell
+npm ci
 npm run verify
 ```
 
-This runs the project verification workflow, including version checks, tests, type checking, linting, and production build validation.
+Verification checks versions, runs tests, checks types and lint, then builds the static site in `out/`. Use `npm test` for tests alone or `npm run build` to refresh the web export. Dependency setup and the web build may need internet access, including for fonts.
 
-### Run Tests
+### Sync and build Android
 
-```bash
-npm test
-```
+After a successful web build, run the Windows scripts in order.
 
-### Sync Android Project
-
-```bash
+```powershell
 npm run android:sync
-```
-
-### Build Android Debug APK
-
-```bash
 npm run android:debug
 ```
 
-For signed release APK generation, use Android Studio and keep signing keys outside the repository.
+Sync copies `out/` into the Android project and updates native plugins. The debug script uses the checked-in Gradle wrapper to assemble the debug APK. Maintainers create signed releases in Android Studio and keep signing credentials, local configuration and generated binaries out of Git.
 
-## Project Structure
+### Repository layout
 
-```text
-.github/     GitHub workflows, issue templates, and pull request template
-android/     Capacitor Android project and native Android bridge code
-assets/      Brand and source design assets
-public/      Static public app assets
-scripts/     Project verification and helper scripts
-src/         Next.js, React, TypeScript, app features, components, hooks, and utilities
-```
+| Directory | Contents |
+| --- | --- |
+| [src](src/) | App Router pages, features, components, storage and tests |
+| [android](android/) | Capacitor project, native bridge, reminders and Quick Settings tile |
+| [assets](assets/) and [public](public/) | Source branding and static app files |
+| [scripts](scripts/) | Version checks and test runner |
+| [.github](.github/) | Verification workflow and maintainer templates |
 
-Build outputs, dependency folders, local configuration files, and signing materials are intentionally excluded from version control.
+## Support and maintenance
 
-## Documentation
+For questions, bug reports or suggestions, use [Flow Help and Support](https://apexstudiooss.com/store/flow/support/) or email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Flow%20support). Report suspected vulnerabilities [privately](SECURITY.md). Please leave financial records and backup files out of reports.
 
-* [Contributing Guidelines](CONTRIBUTING.md)
-* [Security Policy](SECURITY.md)
-* [Privacy Policy](PRIVACY.md)
-* [Code of Conduct](CODE_OF_CONDUCT.md)
-* [Changelog](CHANGELOG.md)
-* [License](LICENSE)
+[Subhodeep Rajak](https://apexstudiooss.com/founder/subhodeep-rajak/) developed Flow at [APEX Studio](https://apexstudiooss.com/). Only APEX Studio maintainers change the official repository and publish releases. We do not accept external patches or pull requests. You can inspect, use, modify and redistribute your own copy under the [Apache License 2.0](LICENSE).
 
-## Security
-
-Please do not report security vulnerabilities through public GitHub issues. Follow the responsible disclosure process described in [SECURITY.md](SECURITY.md).
-
-## Contributing
-
-Contributions are welcome when they preserve Flow's local-first design, privacy boundaries, Android compatibility, and project structure.
-
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening issues or pull requests.
-
-## License
-
-Flow is open-source software licensed under the Apache License 2.0. See [LICENSE](LICENSE) for details.
-
-## Developer & Brand
-
-* **Developer**: Subhodeep Rajak
-* **Brand**: APEX Studio
-
-APEX Studio is an independent open-source software brand founded by Subhodeep Rajak. It serves as the official home for a next-generation ecosystem of solo-developed applications, tools, and digital projects.
-
----
-
-© 2026 APEX Studio. Licensed under Apache License 2.0.
+[Maintainer guide](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [Notices](NOTICE)

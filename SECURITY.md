@@ -1,66 +1,30 @@
-# Security Policy
+# Flow Security Policy
 
-## Supported Versions
+**Report vulnerabilities privately.** Use [GitHub private vulnerability reporting](https://github.com/APEX-Studio-OSS/Flow/security/advisories/new) or email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Flow%20security%20report) with the subject **Flow security report**. Keep sensitive details out of public issues, pull requests and reviews.
 
-| Version | Support Status |
-| ------- | -------------- |
-| 1.1.x   | Supported      |
-| < 1.1.0 | Not supported  |
+## What to include
 
-Flow 1.1.x is the currently supported public release line. Security reports are reviewed and handled on a best-effort basis by the maintainer.
+- Your Flow version and installation source (Google Play, GitHub APK or a source build). Include the commit for a source build if known.
+- Your Android version, device model and any permissions or settings needed to reproduce the problem.
+- What you expected Flow to protect, what happened and who could be affected.
+- The shortest steps that show the problem with fictional records on a device you control.
 
-## Reporting a Vulnerability
+Stop if testing could expose someone else's information or destroy data. Never send real transactions, private notes, exported backups, signing keys, passwords or tokens. If a screenshot or log is essential, remove identifying details first.
 
-Please do not report security vulnerabilities through public GitHub issues.
+## Supported versions and scope
 
-Use GitHub Private Vulnerability Reporting for this repository when available, or contact the maintainer through the official APEX Studio GitHub organization or maintainer profile.
+APEX Studio supports the **1.1.x** release line and reviews the current source on `main`. Versions before 1.1.0 are unsupported. If you find a problem on an older version that may still affect current users, please tell us which version you tested.
 
-When reporting a vulnerability, please include:
+We review unintended access to local data, backup import and export problems, bypasses of setup or reset confirmations, Android permissions, the native bridge and suspected tampering with releases. Flow has no hosted account system, cloud database or remote sync service.
 
-* A clear description of the issue.
-* Steps to reproduce the issue.
-* The affected Flow version.
-* The affected Android version or device environment, if relevant.
-* Any screenshots, logs, or proof-of-concept details that help explain the issue.
+## Downloads and signing
 
-Please avoid including real personal finance data, private backup files, signing keys, passwords, or other sensitive information in reports.
+Install from [Google Play](https://play.google.com/store/apps/details?id=com.flow.apex) or [official GitHub Releases](https://github.com/APEX-Studio-OSS/Flow/releases). The two builds use different signing certificates. Follow the [installation and backup instructions](README.md#install-and-update) before changing sources.
 
-## Security Scope
+For an unexpected checksum or signature, stop the installation. Report the release URL, filename, installation source and the values you compared. Keep keystores, signing properties, local configuration and generated APKs and AABs out of the repository.
 
-Security reports may include issues related to:
+## Response
 
-* Local data storage behavior.
-* Backup import or export handling.
-* Data reset, logout, or onboarding bypasses.
-* Android permissions.
-* Native Android bridge behavior.
-* APK integrity or release asset concerns.
-* Exposure of sensitive files, signing materials, or local configuration.
+APEX Studio reviews reports on a best-effort basis. We may ask for a smaller example, check affected versions and prepare a fix or workaround. Please coordinate disclosure with us so users have time to protect their data. Let us know if you would like credit.
 
-Flow does not currently operate a hosted backend, account system, cloud database, analytics service, or remote synchronization service. Reports about external server compromise, account takeover, or cloud data exposure are not applicable unless such functionality is added in a future release.
-
-## Privacy and Local Data
-
-Flow is designed as a local-first app. Personal finance data is stored on the user's device.
-
-Exported backup files are user-controlled JSON files and may contain readable app data. Users should store backup files privately and avoid sharing them publicly.
-
-## Signing Keys and Release Artifacts
-
-Android signing keys, keystores, signing properties, passwords, local machine configuration files, generated APK files, and generated AAB files must not be committed to the public repository.
-
-Official public APK files should only be distributed through GitHub Releases or another trusted release channel controlled by the maintainer.
-
-## Response Expectations
-
-Security reports are reviewed on a best-effort basis.
-
-The maintainer may:
-
-* Confirm whether the issue is reproducible.
-* Request additional details.
-* Prepare a fix when appropriate.
-* Publish a patch release if needed.
-* Credit the reporter when appropriate and requested.
-
-Please allow reasonable time for review before publicly disclosing a vulnerability.
+For ordinary bugs, see the [maintainer guide](CONTRIBUTING.md). For questions about local data, see the [privacy policy](PRIVACY.md).

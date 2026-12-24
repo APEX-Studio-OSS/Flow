@@ -1,80 +1,102 @@
 name: Bug Report
-description: Report a reproducible problem in Flow.
-title: "[Bug]: "
+description: Record a reproducible problem in Flow for Android.
+title: "[Bug] "
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        Thank you for reporting a bug! Please **do not share any personal financial information** or sensitive private data in your report. Flow stores all data locally on your device.
-  - type: textarea
-    id: summary
+        Use fictional records. Leave out real expenses, names, backup files, private logs and credentials. Check screenshots for personal information.
+
+        For a suspected vulnerability, stop here and follow the [private security reporting instructions](https://github.com/APEX-Studio-OSS/Flow/security/policy).
+
+  - type: input
+    id: version
     attributes:
-      label: Bug Summary
-      description: A clear and concise description of what the bug is.
+      label: Flow version
+      description: Include the version code or source commit if known.
+      placeholder: "1.1.0 (2)"
     validations:
       required: true
-  - type: textarea
-    id: steps
+
+  - type: dropdown
+    id: source
     attributes:
-      label: Steps To Reproduce
-      description: Tell us how to reproduce the issue.
-      placeholder: |
-        1. Go to '...'
-        2. Tap on '...'
-        3. See error
+      label: Where did you install Flow from?
+      options:
+        - Google Play
+        - GitHub Releases
+        - Source build
+        - Other or unsure
     validations:
       required: true
-  - type: textarea
-    id: expected
+
+  - type: input
+    id: device
     attributes:
-      label: Expected Behavior
-      description: A clear description of what you expected to happen.
+      label: Device model and Android version
+      placeholder: "Pixel 8, Android 16"
     validations:
       required: true
-  - type: textarea
-    id: actual
+
+  - type: dropdown
+    id: area
     attributes:
-      label: Actual Behavior
-      description: A clear description of what actually happened.
+      label: Where did the problem occur?
+      options:
+        - Expense entry or Quick Settings tile
+        - Budgets or dashboard
+        - Insights or filters
+        - Notes
+        - Backup, restore or reset
+        - Profile, settings or reminders
+        - Installation, update or startup
+        - Other
     validations:
       required: true
-  - type: textarea
-    id: screenshots
-    attributes:
-      label: Screenshots Or Screen Recording
-      description: If applicable, add screenshots or screen recordings to help explain your problem.
-    validations:
-      required: false
-  - type: textarea
-    id: device-info
-    attributes:
-      label: Device Information
-      description: Please provide details about your environment.
-      placeholder: |
-        - Android Version:
-        - Device Model:
-        - App Version:
-        - Installation Source:
-    validations:
-      required: true
+
   - type: dropdown
     id: data-impact
     attributes:
-      label: Data/Backup Impact
-      description: Select how this issue affects your data or backups.
+      label: How did this affect your data?
       options:
-        - No data impact
-        - Import/export issue
-        - Local data display issue
+        - No known impact
+        - Values appear incorrect
+        - Import or export failed
         - Possible data loss
-        - Not sure
+        - Unsure
     validations:
       required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start with the screen you were on. Avoid repeating a step that might erase records.
+      placeholder: |
+        1. Set a monthly budget of 100 for a category.
+        2. Record one expense of 25 in that category.
+        3. Check the remaining budget for the same month.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include the error message if you can share it safely.
+    validations:
+      required: true
+
   - type: textarea
     id: context
     attributes:
-      label: Additional Context
-      description: Add any other context about the problem here.
-    validations:
-      required: false
+      label: Additional context
+      description: Add relevant settings or a redacted screenshot only if helpful.

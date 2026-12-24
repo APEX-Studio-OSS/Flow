@@ -1,0 +1,21 @@
+Flow
+Copyright 2026 Subhodeep Rajak, APEX Studio
+
+APEX Studio develops and maintains Flow, a local-first expense tracker
+for Android. The original Flow source and documentation are licensed
+under the Apache License, Version 2.0. See LICENSE for the terms.
+
+Third-party components retain their own licenses and notices. The
+Gradle wrapper scripts include their original Apache 2.0 notices.
+See package-lock.json for the JavaScript package versions and license
+metadata, and android/ for the Android dependency declarations.
+
+Flow uses two typefaces under the SIL Open Font License, Version 1.1.
+
+Inter
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
+https://github.com/google/fonts/blob/main/ofl/inter/OFL.txt
+
+Allura
+Copyright 2010 The Allura Project Authors (https://github.com/googlefonts/allura)
+https://github.com/google/fonts/blob/main/ofl/allura/OFL.txt
