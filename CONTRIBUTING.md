@@ -1,17 +1,17 @@
 # Contributing to Flow
 
-APEX Studio welcomes bug reports and product suggestions. Only APEX Studio maintainers review and merge changes to the official repository and publish releases. We do not accept external pull requests or patches.
+Anyone can report bugs or suggest features. Only repository collaborators can open pull requests. We do not accept external patches.
 
 You can inspect, fork, modify and redistribute your own copy under the [Apache License 2.0](LICENSE). The maintainer policy applies to the official repository.
 
 ## Where to send feedback
 
-GitHub Issues is disabled for Flow. The forms under [.github/ISSUE_TEMPLATE](.github/ISSUE_TEMPLATE/) help maintainers record reports internally.
+Search [existing issues](https://github.com/APEX-Studio-OSS/Flow/issues) before opening a new one. Issues are public, so keep personal and financial information out of reports.
 
 | Topic | Contact |
 | --- | --- |
 | Installation, updates and backups | Check [Flow Help and Support](https://apexstudiooss.com/store/flow/support/) first. |
-| A bug or feature request | Email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Flow%20feedback). |
+| A bug or feature request | Open a [bug report](https://github.com/APEX-Studio-OSS/Flow/issues/new?template=bug_report.yml) or [feature request](https://github.com/APEX-Studio-OSS/Flow/issues/new?template=feature_request.yml). |
 | Suspected vulnerability or exposed data | Follow the [private reporting instructions](SECURITY.md). |
 | How Flow handles your information | See the [privacy policy](PRIVACY.md). |
 | Harassment or another conduct concern | Follow the [code of conduct](CODE_OF_CONDUCT.md). |
@@ -30,7 +30,7 @@ Describe one task, what makes it difficult, what you would like Flow to do and a
 
 ## For APEX Studio maintainers
 
-Start with the [Windows setup and build instructions](README.md#windows-development-setup). Check existing reports and pull requests before opening a new one.
+APEX Studio maintainers push changes directly to `main`, review collaborator pull requests and publish official releases. Check existing issues and pull requests before starting work. See the [Windows setup and build instructions](README.md#windows-development-setup).
 
 - Keep changes focused. Follow the existing Next.js, React and TypeScript patterns. Preserve mobile layouts, touch targets, Android back navigation and the Capacitor bridge.
 - Protect offline use, local storage, onboarding, reset confirmations and backup compatibility. Avoid unnecessary permissions, hosted account requirements, analytics and remote tracking. Test with fictional records.
@@ -39,4 +39,6 @@ Start with the [Windows setup and build instructions](README.md#windows-developm
 - Describe the reason for the change, checks performed, limitations and any remaining device tests. Include redacted screenshots for visual changes. Update the [changelog](CHANGELOG.md) for user-visible changes and review the privacy and security policies when data handling changes.
 - Keep signing keys, passwords, local configuration, backups and build outputs out of Git. Publish official binaries only through the established release channels.
 
-Maintainer pull requests into `main` require the **Validate Project** check and a squash merge. Follow the [code of conduct](CODE_OF_CONDUCT.md) throughout review.
+The [Flow Quality Gate](.github/workflows/verify.yml) runs **Validate Project** on pushes to `main` and pull requests targeting `main`. Maintainers review the results as part of routine maintenance. The check is advisory.
+
+Follow the [code of conduct](CODE_OF_CONDUCT.md) throughout review.

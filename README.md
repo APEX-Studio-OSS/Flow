@@ -45,7 +45,7 @@ Open the directory containing [package.json](package.json). Flow uses the Next.j
 
 | Component | Project configuration |
 | --- | --- |
-| Node.js and npm | The web workflow runs on Node.js 20. Use Node.js 22 or newer for the pinned Capacitor CLI 8.4.0. |
+| Node.js and npm | Use Node.js 22 with npm to match the Flow Quality Gate. Capacitor CLI 8.4.0 requires Node.js 22 or newer. |
 | Android Studio | Install the Android SDK and build tools. The debug script expects the bundled Java 21 runtime at `C:\Program Files\Android\Android Studio\jbr`. |
 | Android SDK | Minimum API 29, compile and target API 36 |
 | Build tools | Gradle wrapper 8.14.3 and Android Gradle Plugin 8.13.0 |
@@ -81,11 +81,11 @@ Sync copies `out/` into the Android project and updates native plugins. The debu
 | [android](android/) | Capacitor project, native bridge, reminders and Quick Settings tile |
 | [assets](assets/) and [public](public/) | Source branding and static app files |
 | [scripts](scripts/) | Version checks and test runner |
-| [.github](.github/) | Verification workflow and maintainer templates |
+| [.github](.github/) | Verification workflow, issue forms and pull request template |
 
 ## Support and maintenance
 
-For questions, bug reports or suggestions, use [Flow Help and Support](https://apexstudiooss.com/store/flow/support/) or email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Flow%20support). Report suspected vulnerabilities [privately](SECURITY.md). Please leave financial records and backup files out of reports.
+Report bugs or suggest features through [GitHub Issues](https://github.com/APEX-Studio-OSS/Flow/issues/new/choose). For questions, use [Flow Help and Support](https://apexstudiooss.com/store/flow/support/) or email [support@apexstudiooss.com](mailto:support@apexstudiooss.com?subject=Flow%20support). Report suspected vulnerabilities [privately](SECURITY.md). Please leave financial records and backup files out of reports.
 
 [Subhodeep Rajak](https://apexstudiooss.com/founder/subhodeep-rajak/) developed Flow at [APEX Studio](https://apexstudiooss.com/). Only APEX Studio maintainers change the official repository and publish releases. We do not accept external patches or pull requests. You can inspect, use, modify and redistribute your own copy under the [Apache License 2.0](LICENSE).
 
